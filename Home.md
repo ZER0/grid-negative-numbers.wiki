@@ -14,12 +14,58 @@ The Grid Inspector Highlighter is an overlay that displays information over a gr
 
 1. We position the number's box center, at the intersection point of the lines. In this way, we save more spaces and we limit the case where they're not visible. However, we still need to handle the case where the grid is aligned to the viewport (it was, but we have a regression on this).
 
+[[https://github.com/ZER0/grid-negative-numbers/blob/master/img/grid-01.png]]
+
 2. Since the box's center is positioned at the intersection point, once we can easily keep the proper alignment without rotate the numbers as well.
+
+[[https://github.com/ZER0/grid-negative-numbers/blob/master/img/grid-02.png]]
 
 3. We show only one number,that represent both the first column and the first row.
 
 Beside the facts that this approach doesn't display negative numbers, it can't work as is. Since, we could have a situation where the first column start explicitly at the second, creating confusion since the first row number will be still aligned at the same way:
 
+[[https://github.com/ZER0/grid-negative-numbers/blob/master/img/grid-03.png]]
+
 Or we could also have empty spaces, since there aren't positive number for that position:
 
-# How we could handle those issues better [with negative numbers]
+[[https://github.com/ZER0/grid-negative-numbers/blob/master/img/grid-05
+.png]]
+# How we could handle those issues [with negative numbers]
+
+Since both saving spaces and alignment (with and without transformation) are priorities, my suggestion is saving some spaces adding the negative numbers on bottom and on the right of the grid:
+
+[[https://github.com/ZER0/grid-negative-numbers/blob/master/img/grid-06.png]]
+
+Notice that the box now has a pointer shape, that indicates the direction (e.g. rows or columns) and the point.
+
+## Colors
+
+We could also use different colors to identifying negative numbers too (as something close to complementary color of the main one):
+
+[[https://github.com/ZER0/grid-negative-numbers/blob/master/img/grid-07.png]]
+
+## Rotation
+
+This approach also scales well in case of element's rotation:
+
+[[https://github.com/ZER0/grid-negative-numbers/blob/master/img/grid-08.png]]
+
+## Extreme case, a grid that is big as the viewport (no scrolling)
+
+Of course, nothing is perfect, and in some cases we have to do a trade off:
+
+[[https://github.com/ZER0/grid-negative-numbers/blob/master/img/grid-09.png]]
+
+# Current patch (actual screenshots)
+
+This is how it looks the current patch on an Jen's example:
+
+[[https://github.com/ZER0/grid-negative-numbers/blob/master/img/patch-wrong.png]]
+
+This is how it should look:
+
+[[https://github.com/ZER0/grid-negative-numbers/blob/master/img/patch-correct.png]]
+
+And this is how it looks like when the grid has a rotation:
+
+[[https://github.com/ZER0/grid-negative-numbers/blob/master/img/patch-rotate.png]]
